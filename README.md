@@ -2,7 +2,7 @@
 
 > Python · Backend · AI — I build the systems businesses run on.
 
-**Live site:** https://your-site-name.netlify.app  <!-- replace with your real link after deploying -->
+**Live site:** https://yuvraj-awade.netlify.app  <!-- replace with your real link after deploying -->
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-yuvraj--awade-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yuvraj-awade/)
 [![GitHub](https://img.shields.io/badge/GitHub-AwadeYuvraj-181717?logo=github&logoColor=white)](https://github.com/AwadeYuvraj)
