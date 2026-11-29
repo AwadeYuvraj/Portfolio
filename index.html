@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuvraj Awade — Software Engineer</title>
+<meta name="description" content="Yuvraj Awade — Software Engineer (Python · Backend · AI). Builds HRMS, payroll, OCR, AI interview and logistics systems used in production.">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   TOKENS
+   One accent (signal orange) — used only for what you should notice.
+   ===================================================================== */
+:root{
+  --ink:#0C0C0E; --ink-2:#141417; --ink-3:#1D1D21;
+  --paper:#F0EDE6; --paper-2:#E5E1D7;
+  --accent:#FF5A1F;
+  --display:"Syne","Arial Black",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sheet:clamp(24px,3vw,40px);
+}
+.dark,.clear{--bg:var(--ink);--fg:#EFECE6;--muted:#8F8D87;--dim:#5B5A55;--line:rgba(239,236,230,.1);--line-2:rgba(239,236,230,.2);--card:var(--ink-2);--card-2:var(--ink-3)}
+.light{--bg:var(--paper);--fg:#111113;--muted:#625F58;--dim:#9B978E;--line:rgba(17,17,19,.12);--line-2:rgba(17,17,19,.24);--card:var(--paper-2);--card-2:#DCD7CC}
+.dark,.light{background:var(--bg);color:var(--fg)}
+.clear{color:var(--fg)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{margin:0;background:var(--ink);color:#EFECE6;font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{padding-inline:var(--gutter);max-width:1520px;margin-inline:auto}
+.acc{color:var(--accent)}
+@media (pointer:fine){body.has-cursor,body.has-cursor *{cursor:none!important}}
+
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{background-position:0 0}20%{background-position:-40px 30px}40%{background-position:30px -50px}60%{background-position:-60px -10px}80%{background-position:45px 40px}}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+main{position:relative;z-index:1}
+
+/* sections slide over each other like sheets */
+.sheet{position:relative;border-radius:var(--sheet) var(--sheet) 0 0;margin-top:calc(var(--sheet) * -1);box-shadow:0 -30px 60px rgba(0,0,0,.25)}
+
+/* =====================================================================
+   BOOT LOADER — goal-gradient: a boot log that fills to 100
+   ===================================================================== */
+.boot{position:fixed;inset:0;z-index:300;background:var(--ink);color:#EFECE6;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--gutter);
+  clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease)}
+.boot.out{clip-path:inset(0 0 100% 0)}
+.boot-log{font:13px/1.9 var(--mono);color:#8F8D87;min-height:12em}
+.boot-log div{opacity:0;transform:translateY(6px);animation:bootIn .35s var(--ease) forwards}
+.boot-log b{color:var(--accent);font-weight:500}
+@keyframes bootIn{to{opacity:1;transform:none}}
+.boot-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:28px;border-top:1px solid rgba(239,236,230,.12);padding-top:18px}
+.boot-pct{font:800 clamp(80px,18vw,260px)/.8 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.boot-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+
+/* =====================================================================
+   CURSOR (difference blend → readable on light AND dark)
+   ===================================================================== */
+.cursor{position:fixed;left:0;top:0;z-index:250;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+  display:grid;place-items:center;transform:translate3d(-100px,-100px,0);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .3s}
+.cursor span{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+.cursor.link{width:54px;height:54px;margin:-27px 0 0 -27px}
+.cursor.view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent);mix-blend-mode:normal}
+.cursor.view span{opacity:1}
+.cursor.text{width:4px;height:34px;margin:-17px 0 0 -2px;border-radius:2px}
+@media (pointer:coarse){.cursor{display:none}}
+
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:120}
+
+/* =====================================================================
+   NAV — difference blend; 3 links + 1 action (Hick's law)
+   ===================================================================== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:110;display:flex;align-items:center;justify-content:space-between;padding:20px var(--gutter);color:#fff;mix-blend-mode:difference;transition:transform .5s var(--ease)}
+.nav.hidden{transform:translateY(-120%)}
+.logo{font:800 20px/1 var(--display);letter-spacing:-.03em;display:flex;gap:10px;align-items:center}
+.logo small{font:400 11px var(--mono);letter-spacing:.05em;opacity:.6;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:14px;opacity:1!important}
+@media (max-width:860px){.nav-links a:not(.nav-cta),.logo small{display:none}}
+
+/* shared bits */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15px;will-change:transform;transition:background .25s,color .25s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-line{border:1px solid var(--line-2);color:var(--fg)}
+.btn-line:hover{border-color:var(--fg)}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(4px) rotate(-45deg)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping 2s infinite}
+@keyframes ping{60%{box-shadow:0 0 0 8px rgba(255,90,31,0)}}
+.tag{display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+
+.sec{padding-block:clamp(110px,13vw,190px)}
+.sec-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin-bottom:clamp(48px,6vw,90px)}
+.sec-head>*{min-width:0}
+.sec-num{color:var(--muted);padding-top:14px}
+.h2{font:800 clamp(28px,4.9vw,96px)/.95 var(--display);letter-spacing:-.05em;margin:0;overflow-wrap:break-word}
+.h2 .serif{font-weight:400;letter-spacing:-.03em;color:var(--muted)}
+.sub{color:var(--muted);max-width:54ch;margin:22px 0 0;font-size:17px}
+@media (max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+[data-reveal]{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+.sl{display:block;overflow:hidden;padding-bottom:.06em}
+.sl>span{display:block;transform:translateY(108%) rotate(3deg);transform-origin:0 0;transition:transform 1.2s var(--ease);transition-delay:var(--d,0ms)}
+.in .sl>span{transform:none}
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);padding:120px var(--gutter) 34px;position:relative}
+.hero-main{align-self:center;position:relative;z-index:2;pointer-events:none;min-width:0}
+.hero-foot>*{min-width:0}
+.hero-main *{pointer-events:auto}
+.hello{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,40px);color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:14px}
+.hello::before{content:"";width:clamp(30px,5vw,80px);height:1px;background:var(--muted)}
+.hero-title{font-family:var(--display);font-weight:700;font-size:clamp(48px,12vw,230px);line-height:.84;letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.hero-title .ln{display:block;width:max-content;max-width:none;white-space:nowrap;overflow:hidden;padding:.12em .04em .04em 0;margin-top:-.1em}
+.hero-title .ln:nth-child(2){padding-left:.55em}
+.role-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:22px 0 0;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.01em}
+.role-line b{font-weight:600}
+.role-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping 2s infinite}
+.role-sep{color:var(--dim)}
+.role-sub{color:var(--muted)}
+.hero-social{display:flex;gap:22px;flex-wrap:wrap}
+.hero-social a{color:var(--muted);transition:color .2s}
+.hero-social a:hover{color:var(--fg)}
+.hero-title .ch{display:inline-block;transform:translateY(125%);transition:transform 1.2s var(--ease),translate .35s var(--ease),font-weight .35s;transition-delay:calc(var(--i)*40ms + 120ms),0s,0s}
+.hero-title .outline .ch{color:transparent;-webkit-text-stroke:2px var(--fg)}
+body.ready .hero-title .ch{transform:none}
+.typed{font-size:clamp(17px,1.7vw,24px);letter-spacing:-.01em;margin:10px 0 0;font-weight:500;color:var(--muted)}
+.typed .t{color:var(--accent)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-foot{display:grid;grid-template-columns:auto 1fr auto auto;gap:28px;align-items:center;border-top:1px solid var(--line);padding-top:22px;position:relative;z-index:2}
+.hero-stack{color:var(--muted)}
+.scroll-cue{width:22px;height:36px;border:1.5px solid var(--line-2);border-radius:12px;position:relative}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--fg);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.hero-hint{position:absolute;right:var(--gutter);top:50%;color:var(--dim);writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
+.fade{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
+body.ready .fade{opacity:1;transform:none}
+@media (max-width:860px){
+  .hero{padding-top:100px}
+  .hero-title .ln:nth-child(2){padding-left:.35em}
+  .hero-foot{grid-template-columns:1fr;gap:16px}
+  .scroll-cue,.hero-hint{display:none}
+}
+
+/* =====================================================================
+   MANIFESTO — scroll-scrubbed words over the helix
+   ===================================================================== */
+.manifesto{height:230vh;position:relative}
+.manifesto-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.scrub{font:600 clamp(28px,4.1vw,64px)/1.08 var(--sans);letter-spacing:-.035em;margin:0;max-width:22ch}
+.scrub .w{opacity:.14;transition:opacity .25s linear,color .25s}
+.scrub .w.k{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.scrub .w.on{opacity:1}
+.scrub .w.k.on{color:var(--accent)}
+.manifesto .mono{color:var(--dim);display:block;margin-bottom:34px}
+
+/* =====================================================================
+   VELOCITY MARQUEE
+   ===================================================================== */
+.vmq{overflow:hidden;padding:30px 0 10px;white-space:nowrap}
+.vmq-track{display:inline-flex;will-change:transform}
+.vmq-track span{font:800 clamp(64px,11vw,190px)/1 var(--display);letter-spacing:-.06em;padding-right:.35em;display:inline-flex;align-items:center;gap:.35em;text-transform:uppercase}
+.vmq-track span::after{content:"✳";font-size:.45em;color:var(--accent);letter-spacing:0}
+.vmq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+
+/* =====================================================================
+   STATS
+   ===================================================================== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:30px 24px 38px 0;border-bottom:1px solid var(--line);min-width:0;container-type:inline-size}
+.stat:not(:nth-child(4n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.stat .mono{color:var(--dim)}
+.stat-n{font:800 clamp(22px,12.5cqi,96px)/1 var(--display);letter-spacing:-.06em;margin-top:44px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-n sup{font-size:.42em;vertical-align:top;position:relative;top:.2em;color:var(--accent)}
+.stat p{margin:12px 0 0;color:var(--muted);font-size:15px;max-width:26ch}
+@media (max-width:960px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(odd){padding-left:0!important;border-left:0!important}.stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+
+/* =====================================================================
+   WORK — sticky stacking case-study cards
+   ===================================================================== */
+.stack{display:grid}
+.scard{--bg:var(--ink-2);--fg:#EFECE6;--muted:#8F8D87;--dim:#5B5A55;--line:rgba(239,236,230,.1);--line-2:rgba(239,236,230,.2);
+  position:sticky;top:calc(92px + var(--i) * 16px);height:calc(100svh - 130px);min-height:560px;max-height:780px;margin-bottom:46px;border-radius:30px;
+  background:var(--bg);color:var(--fg);display:grid;grid-template-columns:1.08fr 1fr;overflow:hidden;transform-origin:50% 0;will-change:transform;box-shadow:0 -10px 50px rgba(0,0,0,.18)}
+.scard:last-child{margin-bottom:0}
+.scard::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--p,0) * .55);pointer-events:none;border-radius:inherit}
+.sc-left{padding:clamp(26px,3.2vw,48px);display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.sc-right{min-width:0}
+.sc-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--dim)}
+.sc-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sc-title{font:800 clamp(24px,6.6cqi,64px)/.95 var(--display);letter-spacing:-.05em;margin:auto 0 16px;padding-top:24px;overflow-wrap:break-word}
+.sc-sum{color:#C9C6BF;font-size:clamp(15px,1.2vw,18px);margin:0 0 22px;max-width:46ch}
+.sc-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#B5B2AB}
+.sc-list li{padding-left:22px;position:relative}
+.sc-list li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--accent)}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sc-stack{display:flex;flex-wrap:wrap;gap:6px}
+.sc-open{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;background:#EFECE6;color:#111;transition:background .25s,color .25s}
+.sc-open:hover{background:var(--accent);color:#fff}
+.sc-right{background:var(--ink-3);margin:12px;border-radius:22px;display:grid;grid-template-rows:1fr auto;overflow:hidden;position:relative}
+.sc-right::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;opacity:.6;mask-image:radial-gradient(circle at 50% 45%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 75%)}
+.sc-viz{display:grid;place-items:center;padding:30px;position:relative}
+.sc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);position:relative}
+.sc-metrics div{padding:18px 20px;min-width:0}
+.sc-metrics div+div{border-left:1px solid var(--line)}
+.sc-metrics b{display:block;font:700 clamp(20px,2.1vw,34px)/1.05 var(--sans);letter-spacing:-.04em;overflow-wrap:break-word}
+.sc-metrics div:first-child b{color:var(--accent)}
+.sc-metrics span{font-size:12px;color:var(--muted)}
+.big-num{position:absolute;right:20px;top:10px;font:800 clamp(90px,12vw,190px)/1 var(--display);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(239,236,230,.09);pointer-events:none}
+@media (max-width:900px){
+  .scard{position:relative;top:auto;height:auto;min-height:0;max-height:none;grid-template-columns:1fr;margin-bottom:16px}
+  .scard::after{display:none}
+  .sc-right{min-height:280px}
+  .sc-title{margin-top:10px}
+}
+
+/* card + preview visuals (SVG) */
+.viz{width:100%;max-width:520px}
+.viz svg{width:100%;height:auto;overflow:visible;display:block}
+.viz .st{stroke:var(--line-2);fill:none}
+.viz .ac{stroke:var(--accent);fill:none}
+.viz .af{fill:var(--accent)}
+.viz .df{fill:var(--line-2)}
+.viz .tx{fill:var(--muted);font:10px var(--mono)}
+.dash{stroke-dasharray:4 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.blink{animation:blink 1.2s steps(2) infinite}
+.scan{animation:scan 2.4s var(--ease) infinite alternate}
+@keyframes scan{to{transform:translateY(96px)}}
+.wave rect{animation:wave 1s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes wave{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+
+/* =====================================================================
+   MORE WORK — index list with cursor-following preview
+   ===================================================================== */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px minmax(0,1.6fr) minmax(0,1fr) 160px 48px;gap:20px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0 calc(var(--gutter) * -1);background:var(--fg);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease);z-index:-1}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.row:hover,.row:focus-visible{color:var(--bg)}
+.row:hover .r-cat,.row:hover .r-num,.row:focus-visible .r-cat{color:var(--bg);opacity:.6}
+.row:focus-visible{outline:none}
+.r-num{color:var(--dim)}
+.r-title{font:700 clamp(20px,2.4vw,40px)/1.05 var(--display);letter-spacing:-.04em;transition:transform .5s var(--ease);overflow-wrap:break-word}
+.row:hover .r-title{transform:translateX(14px)}
+.r-cat{color:var(--muted)}
+.r-metric{font:700 22px/1 var(--sans);letter-spacing:-.04em;text-align:right}
+.r-metric small{display:block;font:400 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-top:4px}
+.r-go{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.row:hover .r-go{transform:rotate(-45deg);background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:860px){.row{grid-template-columns:40px minmax(0,1fr) 44px;gap:12px}.r-cat,.r-metric{display:none}}
+.preview{--fg:#EFECE6;--muted:#8F8D87;--line:rgba(239,236,230,.1);--line-2:rgba(239,236,230,.22);
+  position:fixed;left:0;top:0;z-index:105;width:340px;height:230px;border-radius:18px;background:var(--ink-3);pointer-events:none;display:grid;place-items:center;padding:26px;
+  opacity:0;transform:translate3d(-999px,-999px,0) scale(.6);transition:opacity .3s, scale .4s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.preview.show{opacity:1}
+@media (pointer:coarse){.preview{display:none}}
+
+/* =====================================================================
+   SYSTEM ARCHITECTURE
+   ===================================================================== */
+.arch-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:stretch}
+.arch-wrap>*{min-width:0}
+.arch-box{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow-x:auto;overflow-y:hidden;position:relative}
+.arch-box svg{display:block;min-width:900px;width:100%;height:auto}
+.arch-box .edge{fill:none;stroke:var(--line-2);stroke-width:1.2;transition:stroke .3s,opacity .3s}
+.arch-box .edge.hot{stroke:var(--accent);stroke-width:1.8}
+.arch-box.focus .edge:not(.hot){opacity:.25}
+.arch-box .node rect{fill:var(--card-2);stroke:var(--line-2);transition:stroke .3s,fill .3s}
+.arch-box .node.hot rect{stroke:var(--accent);fill:#2a1a12}
+.arch-box .node{cursor:pointer}
+.arch-box .node text{fill:var(--fg);font:500 13px var(--sans)}
+.arch-box .node .ns{fill:var(--muted);font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.arch-box .pk{fill:var(--accent)}
+.arch-box .col{fill:var(--dim);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.arch-info{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card);display:flex;flex-direction:column}
+.arch-info h3{font:800 26px/1.05 var(--display);overflow-wrap:break-word;letter-spacing:-.045em;margin:14px 0 12px}
+.arch-info p{color:var(--muted);margin:0}
+.arch-info .mono{color:var(--accent)}
+.arch-info .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.arch-legend{display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);margin-top:16px}
+@media (max-width:1000px){.arch-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* =====================================================================
+   ROLE FIT — Software engineering coverage
+   ===================================================================== */
+.fit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ft{container-type:inline-size;min-width:0;border:1px solid var(--line-2);border-radius:22px;padding:24px;min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s}
+.ft::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;clip-path:circle(0% at var(--x,50%) var(--y,100%));transition:clip-path .7s var(--ease)}
+.ft:hover{color:#EFECE6;border-color:var(--ink)}
+.ft:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,100%))}
+.ft .mono{color:var(--dim);display:flex;justify-content:space-between}
+.ft h3{font:800 clamp(17px,8.4cqi,28px)/1.05 var(--display);letter-spacing:-.04em;overflow-wrap:break-word;margin:auto 0 12px;padding-top:40px}
+.ft p{margin:0;color:var(--muted);font-size:14.5px;transition:color .45s}
+.ft:hover p{color:#B9B6AE}
+.ft .proof{margin-top:16px;font:700 15px var(--display);letter-spacing:-.02em;color:var(--accent)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.roles .mono{color:var(--dim);margin-right:8px}
+.roles .role{padding:12px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:15px}
+.roles .role:first-of-type{background:var(--accent);color:#fff}
+@media (max-width:1100px){.fit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fit{grid-template-columns:minmax(0,1fr)}.ft{min-height:220px}}
+
+/* =====================================================================
+   EXPERIENCE TIMELINE
+   ===================================================================== */
+.tl{position:relative;padding-left:clamp(28px,4vw,60px)}
+.tl-line{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line-2)}
+.tl-line i{position:absolute;inset:0;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
+.tl-item>*{min-width:0}
+.tl-item{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:0 0 clamp(70px,9vw,130px);position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:calc(clamp(28px,4vw,60px) * -1 - 7px);top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line-2);transition:all .4s}
+.tl-item.lit .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(255,90,31,.18)}
+.tl-side{position:sticky;top:120px;align-self:start}
+.tl-when{color:var(--muted)}
+.tl-co{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,38px);line-height:1.05;margin:12px 0 14px}
+.tl-role{font:800 clamp(28px,4vw,64px)/.95 var(--display);letter-spacing:-.05em;margin:0 0 28px;overflow-wrap:break-word}
+.tl-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.tl-list li{padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative;color:#C3C0B9}
+.tl-list li::before{content:attr(data-n);position:absolute;left:0;top:18px;font:11px var(--mono);color:var(--dim)}
+.tl-list b{color:var(--fg);font-weight:600}
+.edu-row{padding:clamp(70px,9vw,120px) 0 0}
+@media (max-width:860px){.tl-item{grid-template-columns:minmax(0,1fr);gap:6px}.tl-side{position:relative;top:0}}
+
+/* =====================================================================
+   SKILL MATRIX
+   ===================================================================== */
+.mx-cap{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px;min-height:52px}
+.mx-cap>*{min-width:0}
+.mx-cap b{font:800 clamp(20px,2.2vw,32px)/1.05 var(--display);letter-spacing:-.04em;overflow-wrap:break-word}
+.mx-cap span{color:var(--muted)}
+.mx-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.mx{display:grid;min-width:940px;font-size:14px}
+.mx>div{display:flex;align-items:center;justify-content:center;height:42px;border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.mx .sk{justify-content:flex-start;padding-left:22px;font-weight:500;position:sticky;left:0;background:var(--card);z-index:1}
+.mx .hd{height:56px;font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--muted);cursor:default}
+.mx .hd.sk{color:var(--dim)}
+.mx .ct{font:500 11px var(--mono);color:var(--dim)}
+.mx .d{width:11px;height:11px;border-radius:50%;background:var(--fg);transition:transform .3s var(--ease),background .2s}
+.mx .e{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.mx .hl{background:var(--card-2)}
+.mx .hl .d,.mx .hl.d{background:var(--accent)}
+.mx>div.hl .d{background:var(--accent);transform:scale(1.25)}
+.mx .hd.hl{color:var(--fg)}
+.mx-also{margin-top:20px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* =====================================================================
+   TERMINAL
+   ===================================================================== */
+.term{border:1px solid var(--line-2);border-radius:20px;overflow:hidden;background:#09090B;box-shadow:0 40px 120px rgba(0,0,0,.45);max-width:1100px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--dim)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a2a2e}
+.term-bar i:first-child{background:var(--accent)}
+.term-bar span{margin-left:12px}
+.term-body{font:14px/1.7 var(--mono);padding:20px 22px;height:420px;overflow-y:auto;color:#CFCCC5;cursor:text}
+.term-body .o{white-space:pre-wrap;margin:0 0 10px}
+.term-body .c{color:#EFECE6}
+.term-body .p{color:var(--accent)}
+.term-body .m{color:#77756F}
+.term-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.term-in{display:flex;gap:10px;align-items:center}
+.term-in input{flex:1;outline:none;font:14px var(--mono);color:#EFECE6;caret-color:var(--accent);min-width:0}
+.term-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.term-chips button{padding:9px 14px;border:1px solid var(--line-2);border-radius:999px;font:500 12px var(--mono);color:var(--muted);transition:all .2s}
+.term-chips button:hover{color:var(--fg);border-color:var(--fg)}
+
+/* =====================================================================
+   FINALE — peak-end: particles spell HELLO
+   ===================================================================== */
+.finale{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:46vh var(--gutter) 28px;position:relative}
+.fin-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.fin-title{font:800 clamp(30px,4.6vw,84px)/.95 var(--display);letter-spacing:-.05em;margin:0;overflow-wrap:break-word}
+.fin-title .serif{font-weight:400;color:var(--accent);letter-spacing:-.02em}
+.fin-right{display:grid;gap:18px;justify-items:start}
+.mail{font:700 clamp(20px,2.3vw,34px)/1.1 var(--display);letter-spacing:-.035em;border-bottom:2px solid var(--line-2);padding-bottom:6px;transition:border-color .3s;word-break:break-all}
+.mail:hover{border-color:var(--accent)}
+.fin-btns{display:flex;flex-wrap:wrap;gap:10px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:20px;margin-top:60px}
+.foot a:hover{color:var(--fg)}
+@media (max-width:860px){.fin-grid{grid-template-columns:minmax(0,1fr)}.finale{padding-top:38vh}}
+
+/* =====================================================================
+   DRAWER + TOAST
+   ===================================================================== */
+.drawer{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .8s}
+.drawer.open{visibility:visible;transition-delay:0s}
+.drawer-bg{position:absolute;inset:0;background:rgba(5,5,6,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .5s}
+.drawer-panel{position:absolute;right:0;top:0;width:min(760px,100vw);height:100%;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .8s var(--ease);padding:clamp(24px,4vw,56px);border-radius:28px 0 0 28px}
+.drawer.open{pointer-events:auto}
+.drawer.open .drawer-bg{opacity:1}
+.drawer.open .drawer-panel{transform:none}
+.d-close{position:sticky;top:0;float:right;width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;background:var(--bg);z-index:2;transition:transform .4s var(--ease)}
+.d-close:hover{transform:rotate(90deg)}
+.drawer h2{font:800 clamp(30px,4.4vw,64px)/.95 var(--display);letter-spacing:-.05em;margin:26px 0 18px;max-width:14ch;overflow-wrap:break-word}
+.drawer .lead{font-size:20px;line-height:1.4;margin:0 0 34px;max-width:42ch}
+.drawer h4{color:var(--dim);margin:36px 0 14px;font-weight:500}
+.drawer ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.drawer li{padding-left:26px;position:relative;color:#C3C0B9}
+.drawer li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:1.5px;background:var(--accent)}
+.d-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.d-metrics div{background:var(--bg);padding:20px;min-width:0}
+.d-metrics b{display:block;font:700 30px/1.05 var(--sans);letter-spacing:-.04em;overflow-wrap:break-word}
+.d-metrics div:first-child b{color:var(--accent)}
+.d-metrics span{color:var(--muted);font-size:13px}
+.d-tags{display:flex;flex-wrap:wrap;gap:6px}
+.note{margin-top:34px;padding:16px 18px;border:1px dashed var(--line-2);border-radius:12px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:260;transform:translate(-50%,calc(100% + 60px));background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;transition:transform .5s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  .grain{display:none}
+  .manifesto{height:auto}.manifesto-pin{position:relative;height:auto;padding:120px 0}
+  .scrub .w{opacity:1}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- ================= BOOT ================= -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-log" id="bootLog"></div>
+  <div class="boot-row">
+    <span class="mono" style="color:#8F8D87">yuvraj.awade / software engineer<br>portfolio — build 2026</span>
+    <span class="boot-pct" id="bootPct">000</span>
+  </div>
+  <i class="boot-bar" id="bootBar"></i>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"><span id="cursorLabel">Open</span></div>
+<div class="preview" id="preview" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo" data-cursor="link">YA<small>Software Engineer</small></a>
+  <nav class="nav-links">
+    <a href="#work" class="mono scramble">Work</a>
+    <a href="#systems" class="mono scramble">Systems</a>
+    <a href="#experience" class="mono scramble">Experience</a>
+    <a href="#contact" class="nav-cta magnetic" data-cursor="link">Let’s talk ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero clear" id="hero" data-shape="sphere">
+  <div class="hero-main">
+    <p class="hello fade" style="--d:200ms">Hi, I’m</p>
+    <h1 class="hero-title" id="heroTitle" aria-label="Yuvraj Awade"><span class="ln">Yuvraj</span><span class="ln outline">Awade</span></h1>
+    <p class="role-line fade" style="--d:1000ms"><span class="role-dot"></span><b>Software Engineer</b><span class="role-sep">/</span><span class="role-sub">Python · Backend · AI</span></p>
+    <p class="typed fade" style="--d:1150ms">I build <span class="t" id="typed"></span><i class="caret"></i></p>
+  </div>
+  <span class="mono hero-hint fade" style="--d:1500ms">Move · click the sphere</span>
+  <div class="hero-foot">
+    <span class="chip fade" style="--d:1200ms"><i></i>Open to software engineering roles</span>
+    <span class="hero-social mono fade" style="--d:1300ms">
+      <a id="heroLi" target="_blank" rel="noopener" data-cursor="link">LinkedIn ↗</a>
+      <a id="heroGh" target="_blank" rel="noopener" data-cursor="link">GitHub ↗</a>
+      <a id="heroCv" download data-cursor="link">Résumé ↓</a>
+    </span>
+    <a href="#work" class="btn btn-accent magnetic fade" style="--d:1400ms" data-cursor="link">See the work <span class="arr">→</span></a>
+    <span class="scroll-cue fade" style="--d:1500ms" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto clear" id="about" data-shape="helix">
+  <div class="manifesto-pin wrap">
+    <div>
+      <span class="mono">(01) About</span>
+      <p class="scrub" id="scrub">I’m a software engineer who builds the *systems* businesses run on: an *HR* *platform* for 25,000 people, *payroll* that can’t be wrong, documents read by *machines*, shipments tracked across a *country*, and an *AI* that runs *interviews*. I focus on the parts that keep it working: clean data models, *validation* at every step, and APIs that keep up as the business changes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="light sheet" id="impact">
+  <div class="vmq" aria-hidden="true"><div class="vmq-track" id="vmq"></div></div>
+  <div class="wrap sec" style="padding-top:clamp(60px,7vw,100px)">
+    <div class="sec-head">
+      <span class="mono sec-num">(02) Impact</span>
+      <h2 class="h2" data-reveal><span class="sl"><span>Running in</span></span><span class="sl"><span style="--d:80ms"><span class="serif">production,</span> not demos.</span></span></h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><span class="mono">HRMS users</span><div class="stat-n"><span data-count="25000">0</span><sup>+</sup></div><p>employees on one platform I designed and built</p></div>
+      <div class="stat" data-reveal style="--d:70ms"><span class="mono">Brands</span><div class="stat-n"><span data-count="15">0</span></div><p>companies in the group, all on the same system</p></div>
+      <div class="stat" data-reveal style="--d:140ms"><span class="mono">Payroll / cycle</span><div class="stat-n"><span data-count="12000">0</span></div><p>employees paid through automated, validated runs</p></div>
+      <div class="stat" data-reveal style="--d:210ms"><span class="mono">Onboardings / mo</span><div class="stat-n">~<span data-count="500">0</span></div><p>people onboarded with automated checks at each stage</p></div>
+      <div class="stat" data-reveal><span class="mono">Scheduling errors</span><div class="stat-n">−<span data-count="70">0</span><sup>%</sup></div><p>after adding validation to the shipment workflow</p></div>
+      <div class="stat" data-reveal style="--d:70ms"><span class="mono">Report latency</span><div class="stat-n">−<span data-count="50">0</span><sup>%</sup></div><p>with REST integrations from the ERP into BI</p></div>
+      <div class="stat" data-reveal style="--d:140ms"><span class="mono">Ops overhead</span><div class="stat-n">−<span data-count="40">0</span><sup>%</sup></div><p>through server actions, scheduled jobs and scripts</p></div>
+      <div class="stat" data-reveal style="--d:210ms"><span class="mono">Backend speed</span><div class="stat-n">+<span data-count="30">0</span><sup>%</sup></div><p>from profiling and rewriting slow ORM queries</p></div>
+    </div>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <div class="wrap sec" id="work" style="padding-top:0">
+    <div class="sec-head">
+      <span class="mono sec-num">(03) Case studies</span>
+      <div>
+        <h2 class="h2" data-reveal><span class="sl"><span>Complex systems,</span></span><span class="sl"><span style="--d:80ms"><span class="serif">shipped</span> end to end.</span></span></h2>
+        <p class="sub" data-reveal style="--d:150ms">Six flagship builds, each covering architecture, backend, data and AI. Open any one for the full breakdown.</p>
+      </div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+
+  <!-- ================= MORE WORK ================= -->
+  <div class="wrap" style="padding-bottom:clamp(110px,13vw,190px)">
+    <div class="sec-head">
+      <span class="mono sec-num">(04) More engineering</span>
+      <h2 class="h2" data-reveal><span class="sl"><span>And everything</span></span><span class="sl"><span style="--d:80ms"><span class="serif">around</span> it.</span></span></h2>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="dark sheet" id="systems">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="mono sec-num">(05) Systems</span>
+      <div>
+        <h2 class="h2" data-reveal><span class="sl"><span>How it all</span></span><span class="sl"><span style="--d:80ms"><span class="serif">fits</span> together.</span></span></h2>
+        <p class="sub" data-reveal style="--d:150ms">An overview of the architecture I build on. Hover over any component to see what it does and how data moves through it.</p>
+      </div>
+    </div>
+    <div class="arch-wrap" data-reveal>
+      <div class="arch-box" id="archBox"></div>
+      <aside class="arch-info" id="archInfo" aria-live="polite"></aside>
+    </div>
+    <div class="arch-legend mono"><span><b class="acc">●</b> live data packet</span><span>— dependency</span><span>Scroll sideways on mobile →</span></div>
+  </div>
+</section>
+
+<!-- ================= ROLE FIT ================= -->
+<section class="light sheet" id="fit">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="mono sec-num">(06) Role fit</span>
+      <div>
+        <h2 class="h2" data-reveal><span class="sl"><span>Built for</span></span><span class="sl"><span style="--d:80ms"><span class="serif">software</span> engineering.</span></span></h2>
+        <p class="sub" data-reveal style="--d:150ms">The skills a software engineering team hires for, each backed by something I’ve shipped.</p>
+      </div>
+    </div>
+    <div class="fit" id="fitGrid"></div>
+    <div class="roles" data-reveal>
+      <span class="mono">Open to</span>
+      <span class="role">Software Engineer</span>
+      <span class="role">Backend Engineer</span>
+      <span class="role">Python Developer</span>
+      <span class="role">AI / ML Engineer</span>
+      <span class="role">Full-stack Engineer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="dark sheet" id="experience">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="mono sec-num">(07) Experience</span>
+      <h2 class="h2" data-reveal><span class="sl"><span>From intern to</span></span><span class="sl"><span style="--d:80ms"><span class="serif">building</span> it all.</span></span></h2>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl-line"><i id="tlFill"></i></div>
+
+      <article class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-side">
+          <span class="chip"><i></i>May 2026 — Present</span>
+          <p class="tl-co">Flashcorp Online</p>
+          <span class="mono tl-when">Full-time</span>
+        </div>
+        <div>
+          <h3 class="tl-role">Python – AI Developer</h3>
+          <ul class="tl-list">
+            <li data-n="01">Designed, built and deployed a full <b>HRMS platform</b> on my own, covering the whole employee lifecycle for <b>25,000+ employees across 15 brands</b></li>
+            <li data-n="02">Streamlined onboarding and offboarding: <b>~500 onboardings a month</b>, with automated validation at every stage</li>
+            <li data-n="03">Automated payroll for <b>10,000–12,000 employees per cycle</b>, with rules that catch discrepancies before disbursal</li>
+            <li data-n="04">Added <b>AI image &amp; audio processing</b> and <b>KYC document OCR</b> for automatic identity checks during onboarding</li>
+            <li data-n="05">Built an <b>OCR application</b> and <b>image and voice recognition</b> modules, each shipped as a complete working app</li>
+            <li data-n="06">Built backend services with <b>Django, Flask &amp; MongoDB</b>: clean REST APIs with input validation and error handling on every endpoint</li>
+            <li data-n="07">Connected AI pipelines to ERP modules, with <b>validation layers</b> so their output can be trusted in daily operations</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-side">
+          <span class="chip">Jul 2025 — Apr 2026</span>
+          <p class="tl-co">Nioses Tech Pvt. Ltd.</p>
+          <span class="mono tl-when">Full-time</span>
+        </div>
+        <div>
+          <h3 class="tl-role">Trainee Software Developer</h3>
+          <ul class="tl-list">
+            <li data-n="01">Built a <b>transport &amp; logistics platform</b> for a client shipping in India and abroad, covering heavy ship-part lifting and multi-modal transport</li>
+            <li data-n="02">Added validation for weight and dimension limits, routing conflicts and missing documents, cutting <b>manual scheduling errors by 70%</b></li>
+            <li data-n="03">Full-stack work on <b>3 production enterprise ERP projects</b>: OWL JS components and XML templates on the frontend, Python, ORM and PostgreSQL on the backend</li>
+            <li data-n="04">Built <b>REST APIs into Power BI</b>, cutting <b>reporting latency by 50%</b></li>
+            <li data-n="05">Automated business processes with server actions, scheduled jobs and Python scripts, cutting <b>operational overhead by 40%</b></li>
+            <li data-n="06">Built and deployed complex integrations and custom modules to client environments, with testing built into every rollout</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-side">
+          <span class="chip">Feb 2025 — Jul 2025</span>
+          <p class="tl-co">Nioses Tech Pvt. Ltd.</p>
+          <span class="mono tl-when">Full-time</span>
+        </div>
+        <div>
+          <h3 class="tl-role">Technical Intern</h3>
+          <ul class="tl-list">
+            <li data-n="01">Built a full <b>shipping system</b> on my own as part of the core team, for a company with 3 branches and nationwide logistics</li>
+            <li data-n="02">Added <b>AI-based shipment tracking</b> with real-time status and predicted delivery times</li>
+            <li data-n="03">Debugged and optimised ORM queries with senior engineers, making the backend <b>30% faster</b></li>
+            <li data-n="04">Built responsive frontends, checked data flow from form to record, and took part in code reviews, Git workflows and API testing</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="tl-item edu-row" data-reveal>
+      <div><span class="mono" style="color:var(--dim)">Education</span></div>
+      <div>
+        <h3 class="tl-role" style="margin-bottom:8px">Master in Computer Application</h3>
+        <p class="tl-co" style="margin:0;color:var(--muted)">SIES College of Management Studies · 2023 — 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILL MATRIX ================= -->
+<section class="light sheet" id="skills">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="mono sec-num">(08) Stack</span>
+      <div>
+        <h2 class="h2" data-reveal><span class="sl"><span>Skills, mapped</span></span><span class="sl"><span style="--d:80ms"><span class="serif">to real</span> projects.</span></span></h2>
+        <p class="sub" data-reveal style="--d:150ms">Each dot is a skill used in a shipped project. Hover over a row or column to trace it.</p>
+      </div>
+    </div>
+    <div class="mx-cap" id="mxCap"></div>
+    <div class="mx-scroll" data-reveal><div class="mx" id="mx"></div></div>
+    <div class="mx-also" id="mxAlso"></div>
+  </div>
+</section>
+
+<!-- ================= TERMINAL ================= -->
+<section class="dark sheet" id="terminal">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="mono sec-num">(09) Shell</span>
+      <div>
+        <h2 class="h2" data-reveal><span class="sl"><span>Prefer the</span></span><span class="sl"><span style="--d:80ms"><span class="serif">command</span> line?</span></span></h2>
+        <p class="sub" data-reveal style="--d:150ms">Try <span class="mono" style="color:var(--fg)">help</span>, <span class="mono" style="color:var(--fg)">projects</span> or <span class="mono" style="color:var(--fg)">sudo hire yuvraj</span>.</p>
+      </div>
+    </div>
+    <div class="term" data-reveal>
+      <div class="term-bar mono"><i></i><i></i><i></i><span>yuvraj@portfolio: ~</span></div>
+      <div class="term-body" id="termBody" data-cursor="text">
+        <div id="termOut"></div>
+        <label class="term-in"><span class="p">➜ ~</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label>
+      </div>
+    </div>
+    <div class="term-chips" id="termChips"></div>
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale clear" id="contact" data-shape="text">
+  <div class="fin-grid">
+    <div>
+      <span class="mono" style="color:var(--muted);display:block;margin-bottom:22px" data-reveal>(10) Contact</span>
+      <h2 class="fin-title" data-reveal><span class="sl"><span>Have a role or</span></span><span class="sl"><span style="--d:80ms">a system <span class="serif">to build?</span></span></span></h2>
+    </div>
+    <div class="fin-right" data-reveal style="--d:200ms">
+      <a class="mail" id="mail" href="#" data-cursor="link"></a>
+      <div class="fin-btns">
+        <button class="btn btn-accent magnetic" id="copyBtn" data-cursor="link">Copy email</button>
+        <a class="btn btn-line magnetic" id="resumeBtn" download data-cursor="link">Résumé ↓</a>
+        <a class="btn btn-line magnetic" id="liBtn" target="_blank" rel="noopener" data-cursor="link" hidden>LinkedIn ↗</a>
+        <a class="btn btn-line magnetic" id="ghBtn" target="_blank" rel="noopener" data-cursor="link" hidden>GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+  <footer class="foot mono">
+    <span>© <span id="year"></span> Yuvraj Awade</span>
+    <span>Hand-coded · raw WebGL · no frameworks</span>
+    <a href="#top" data-cursor="link">Back to top ↑</a>
+  </footer>
+</section>
+
+</main>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel dark" id="dPanel"></div>
+</div>
+<div class="toast" id="toast">Email copied ✓</div>
+
+<script>
+/* =====================================================================
+   EDIT ME — your links
+   ===================================================================== */
+const CONFIG = {
+  email:    'awadeyuvraj27@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/yuvraj-awade/',
+  github:   'https://github.com/AwadeYuvraj',
+  resume:   'assets/Yuvraj-Awade-Resume.pdf'
+};
+
+/* =====================================================================
+   PROJECTS — `flag:true` = big stacked case study, others go in the list.
+   `stack` drives the skill matrix, so keep names identical to SKILL_ROWS.
+   ===================================================================== */
+const PROJECTS = [
+  { id:'hrms', code:'HRMS', flag:true, viz:'hrms',
+    title:'Enterprise HRMS Platform', cats:['System design','Backend','AI'],
+    sum:'One platform running the full employee lifecycle (hiring, onboarding, payroll, exits) for 25,000+ employees across 15 brands. I designed, built and deployed it on my own.',
+    hi:['Designed the architecture: multi-brand data model, REST service layer, role-based workflows',
+        'Onboarding and offboarding pipelines for ~500 people a month, with validation at every stage',
+        'AI identity verification built into onboarding: image, audio and KYC document OCR',
+        'Took it from first schema to production deployment and still maintain it'],
+    metrics:[['25k+','employees'],['15','brands'],['~500','onboardings / mo']],
+    stack:['Python','Django','Flask','REST APIs','System Design','PostgreSQL','MongoDB','OCR','PyTorch','Data Pipelines','Git','Linux'] },
+
+  { id:'interview', code:'INTV', flag:true, viz:'interview',
+    title:'AI Interview Platform', cats:['AI','LLM','Backend'],
+    sum:'An AI interviewer that writes questions for the role, runs a structured interview and scores answers consistently, using LLMs grounded with RAG.',
+    hi:['Question generation from job description and seniority level, built with prompt engineering',
+        'RAG pipeline over job descriptions and skill rubrics so questions stay on topic',
+        'Automated answer evaluation with a structured score and summary for recruiters',
+        'Python service behind REST APIs, with validation and error handling'],
+    metrics:[['LLM','question engine'],['RAG','rubric grounding'],['REST','API service']],
+    stack:['Python','Flask','REST APIs','LLMs','RAG Pipelines','Prompt Engineering','Pandas / NumPy','System Design'],
+    note:'Add your own numbers here (interviews run, hours saved, scoring accuracy) and a demo link or screenshots.' },
+
+  { id:'payroll', code:'PAYR', flag:true, viz:'payroll',
+    title:'Payroll Automation Engine', cats:['Backend','Data'],
+    sum:'Automated payroll for 10,000–12,000 employees per cycle. Rule-based validation catches discrepancies before any money is paid out.',
+    hi:['Batch pipeline that calculates pay for the whole workforce every cycle',
+        'Validation rules engine that flags discrepancies and blocks bad runs before disbursal',
+        'Uses HRMS data as the single source of truth, with records that are easy to audit',
+        'Built for reliability: idempotent runs and clear error reporting'],
+    metrics:[['12k','employees / cycle'],['0','unchecked runs'],['Rules','pre-disbursal']],
+    stack:['Python','Django','PostgreSQL','SQL','ORM','Data Pipelines','REST APIs'] },
+
+  { id:'ocr', code:'KYC', flag:true, viz:'ocr',
+    title:'Document OCR & KYC Verification', cats:['AI','Computer vision'],
+    sum:'An OCR application that reads scanned documents and ID images, extracts the fields and checks identities automatically during onboarding.',
+    hi:['OCR pipeline: preprocessing, text extraction and field parsing from scans and photos',
+        'KYC checks that compare extracted data against employee records',
+        'Confidence thresholds and validation layers so the AI output is safe to rely on',
+        'Available as REST services and used in internal workflows'],
+    metrics:[['OCR','scans → data'],['KYC','auto verification'],['API','reusable service']],
+    stack:['Python','OCR','PyTorch','TensorFlow','Flask','REST APIs','MongoDB','Pandas / NumPy'] },
+
+  { id:'logistics', code:'LOGI', flag:true, viz:'route',
+    title:'Heavy-Lift Logistics Platform', cats:['Full-stack','Logistics'],
+    sum:'Transport management for a client moving heavy ship parts in India and abroad, covering lift planning, multi-modal coordination and solving shipment problems end to end.',
+    hi:['Models for shipments, legs, carriers and lifts across road, sea and crane operations',
+        'Validation for weight and dimension limits, routing conflicts and missing documents',
+        'Planner UI with live shipment status for the operations team',
+        'Manual scheduling errors cut by 70%'],
+    metrics:[['−70%','scheduling errors'],['3','modes · road · sea · lift'],['Global','India + abroad']],
+    stack:['Python','ORM','PostgreSQL','REST APIs','System Design','SQL','OWL JS','JavaScript'] },
+
+  { id:'shipping', code:'SHIP', flag:true, viz:'track',
+    title:'Nationwide Shipping + AI Tracking', cats:['Full-stack','AI'],
+    sum:'A complete shipping system I built as an intern, for a company with 3 branches shipping across India. It tracks orders and predicts delivery times.',
+    hi:['Order tracking, coordination between branches and shipping workflows across the country',
+        'AI shipment tracking with real-time status and predicted delivery times',
+        'ORM query profiling and optimisation that made the backend 30% faster',
+        'Responsive frontend with form-to-record data checks'],
+    metrics:[['+30%','backend speed'],['3','branches'],['AI','ETA predictions']],
+    stack:['Python','ORM','PostgreSQL','scikit-learn','Pandas / NumPy','OWL JS','JavaScript','HTML/CSS'] },
+
+  { id:'vision', code:'VISN', viz:'voice', title:'Image & Voice Recognition Apps', cats:['AI'], metric:'2 apps', ml:'vision + audio',
+    sum:'Image recognition and voice recognition models, built into complete apps.',
+    hi:['Image recognition module for automated visual checks','Voice recognition with an audio processing pipeline','Both connected to the HRMS identity flow'],
+    metrics:[['Vision','image models'],['Audio','voice models']],
+    stack:['Python','PyTorch','TensorFlow','scikit-learn','Pandas / NumPy'] },
+
+  { id:'erp', code:'ERP', viz:'erp', title:'Enterprise ERP Engineering', cats:['Full-stack'], metric:'3', ml:'production builds',
+    sum:'Full-stack work on three production enterprise ERP projects: custom modules, component-based UIs and Python/ORM backends.',
+    hi:['Frontend: OWL JS components, XML views and printable report templates','Backend: Python models, ORM, PostgreSQL and custom modules','Complex integrations deployed to client environments, with testing in every rollout'],
+    metrics:[['3','production projects'],['Full-stack','UI → DB']],
+    stack:['Python','ORM','PostgreSQL','OWL JS','JavaScript','HTML/CSS','Git','Linux'] },
+
+  { id:'bi', code:'BI', viz:'bi', title:'ERP → Power BI Data Integration', cats:['Backend','Data'], metric:'−50%', ml:'report latency',
+    sum:'REST APIs and data pipelines that send live ERP data into Power BI dashboards.',
+    hi:['REST endpoints exposing clean, filtered ERP datasets','Data pipelines feeding live Power BI dashboards','Reporting latency cut by 50%'],
+    metrics:[['−50%','reporting latency']],
+    stack:['Python','REST APIs','SQL','PostgreSQL','Power BI','Data Pipelines'] },
+
+  { id:'auto', code:'AUTO', viz:'auto', title:'Business Process Automation', cats:['Backend'], metric:'−40%', ml:'ops overhead',
+    sum:'Server actions, scheduled jobs and custom Python scripts that replaced repetitive manual work.',
+    hi:['Scheduled jobs for syncs, reminders and recurring reports','Event-driven server actions on record changes','Operational overhead cut by 40%'],
+    metrics:[['−40%','operational overhead']],
+    stack:['Python','ORM','PostgreSQL','Data Pipelines','Linux'] },
+
+  { id:'ui', code:'UI', viz:'ui', title:'Interfaces & Dashboards', cats:['Frontend','Design'], metric:'UI', ml:'component systems',
+    sum:'Responsive component UIs and dashboards designed around what users do every day.',
+    hi:['Responsive OWL JS component interfaces','Report layouts and document templates','Power BI dashboards for leadership'],
+    metrics:[['OWL JS','components'],['BI','dashboards']],
+    stack:['OWL JS','JavaScript','HTML/CSS','Power BI'] },
+
+  { id:'web', code:'WEB', viz:'design', title:'This Portfolio', cats:['Frontend','Creative dev'], metric:'0', ml:'frameworks',
+    sum:'Raw WebGL particles, scroll-driven storytelling and a working terminal, coded by hand.',
+    hi:['Custom WebGL particle engine that changes shape (sphere → helix → text) as you scroll','A loader that fills to 100 instead of a spinner, and a cursor that reacts to what it’s over','One accent colour and one main action per screen'],
+    metrics:[['WebGL','custom shader'],['0','dependencies']],
+    stack:['JavaScript','HTML/CSS'] }
+];
+
+const SKILL_ROWS = ['Python','Django','Flask','REST APIs','System Design','PostgreSQL','MongoDB','SQL','ORM','Data Pipelines','PyTorch','TensorFlow','scikit-learn','OCR','LLMs','RAG Pipelines','Prompt Engineering','Pandas / NumPy','JavaScript','OWL JS','HTML/CSS','Power BI','Git','Linux'];
+const SKILL_ALSO = ['Java','TypeScript','MySQL','Tableau','VS Code','LLM fine-tuning','Algorithms & Data Structures','Technical communication'];
+
+const FIT = [
+  ['System design','Took a multi-brand HRMS from architecture to production, on my own.','25k+ users · 15 brands'],
+  ['Backend & APIs','Django / Flask services with clean REST APIs, validation and error handling.','Every endpoint validated'],
+  ['Databases & performance','PostgreSQL, MongoDB and MySQL modelling, plus ORM query optimisation.','+30% backend speed'],
+  ['AI / ML engineering','OCR, image and voice recognition, LLMs with RAG, all shipped in real apps.','4 AI systems in prod'],
+  ['Data & automation','Payroll pipelines, scheduled jobs, BI integrations.','−50% latency · −40% overhead'],
+  ['Frontend','Component-based UIs, responsive screens, dashboards, this site.','OWL JS · JS · WebGL'],
+  ['Quality & reliability','Validation layers everywhere, testing built into every rollout, code reviews.','−70% scheduling errors'],
+  ['Ownership & delivery','Shipped whole systems on my own and deployed to client environments.','Idea → production']
+];
+
+/* ===================================================================== */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const isMobile = () => innerWidth <= 860;
+const lerp = (a,b,t) => a + (b-a)*t;
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+let lenis = null;
+
+/* ---------- SVG visuals ---------- */
+const VIZ = {
+  hrms:`<svg viewBox="0 0 420 240"><text class="tx" x="0" y="10">EMPLOYEES · 15 BRANDS · LIVE</text>
+    ${Array.from({length:7},(_,r)=>Array.from({length:15},(_,c)=>`<circle cx="${c*28+12}" cy="${r*30+40}" r="9" class="st"/>`).join('')).join('')}
+    ${[[2,1],[5,3],[9,0],[11,4],[3,5],[7,2],[13,1],[1,6],[10,6],[6,4]].map(([c,r],i)=>`<circle cx="${c*28+12}" cy="${r*30+40}" r="9" class="af"><animate attributeName="opacity" values=".1;1;.1" dur="${1.8+i*.33}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`,
+  interview:`<svg viewBox="0 0 320 170"><rect class="st" x="0" y="6" width="210" height="36" rx="18"/><text class="tx" x="16" y="28">Q · Design a rate limiter for…</text>
+    <rect class="st" x="110" y="56" width="210" height="36" rx="18"/><text class="tx" x="126" y="78">A · Token bucket per user, Redis…</text>
+    <rect class="ac" x="0" y="108" width="150" height="34" rx="17"/><text class="tx" x="16" y="129" style="fill:var(--accent)">SCORE 8.6 / 10 · HIRE</text><rect class="af blink" x="158" y="117" width="7" height="16"/>
+    <path class="st dash" d="M210 24 C 260 24, 260 74, 220 74"/></svg>`,
+  ocr:`<svg viewBox="0 0 260 160"><rect class="st" x="50" y="10" width="160" height="136" rx="10"/>
+    <rect class="st" x="66" y="24" width="40" height="46" rx="6"/>
+    ${[30,44,58,86,100,114,128].map((y,i)=>`<rect x="${i<3?116:66}" y="${y}" width="${[80,60,70,128,100,118,74][i]}" height="6" rx="3" class="df"/>`).join('')}
+    <g class="scan"><rect x="42" y="12" width="176" height="2" class="af"/><rect x="42" y="14" width="176" height="20" fill="url(#gOcr)"/></g>
+    <defs><linearGradient id="gOcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".28"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient></defs></svg>`,
+  voice:`<svg viewBox="0 0 240 110"><g class="wave">${Array.from({length:24},(_,i)=>{const h=10+Math.abs(Math.sin(i*.9))*38;return `<rect x="${i*10}" y="${55-h}" width="5" height="${h*2}" rx="2.5" class="${i%5===2?'af':'df'}" style="animation-delay:${i*-0.07}s"/>`}).join('')}</g></svg>`,
+  payroll:`<svg viewBox="0 0 260 150">${[0,1,2,3,4,5].map(i=>`<g transform="translate(10 ${6+i*24})"><rect class="${i===3?'ac':'st'}" width="240" height="18" rx="9"/><text class="tx" x="12" y="12.5">EMP-${4210+i*37}</text><text class="tx" x="100" y="12.5">₹ ${(52+i*7)},${(i*137%900+100)}</text><text class="tx" x="${i===3?170:186}" y="12.5" style="fill:${i===3?'var(--accent)':'var(--muted)'}">${i===3?'⚑ FLAGGED':'✓ VALID'}</text></g>`).join('')}</svg>`,
+  route:`<svg viewBox="0 0 500 170"><path class="st" d="M20 130 C 120 130, 140 40, 250 50 S 400 130, 480 40" stroke-width="1.5"/>
+    <path class="ac dash" d="M20 130 C 120 130, 140 40, 250 50 S 400 130, 480 40" stroke-width="1.5"/>
+    ${[[20,130,'PORT'],[250,50,'CRANE LIFT'],[480,40,'SITE']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="6" class="af"/><circle cx="${x}" cy="${y}" r="15" class="ac" opacity=".35"/><text class="tx" x="${x-16}" y="${y+32}">${t}</text>`).join('')}
+    <circle r="4.5" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M20 130 C 120 130, 140 40, 250 50 S 400 130, 480 40"/></circle></svg>`,
+  track:`<svg viewBox="0 0 260 160">${[[40,120],[130,30],[220,110]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--fg)"/><text class="tx" x="${x-16}" y="${y+24}">BR-0${i+1}</text>`).join('')}
+    <path class="st" d="M40 120 L130 30 L220 110 Z"/><path class="ac dash" d="M40 120 L130 30"/>
+    <circle cx="130" cy="30" r="6" class="af"><animate attributeName="r" values="6;20;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="130" cy="30" r="6" class="af"/>
+    <text class="tx" x="150" y="40" style="fill:var(--accent)">ETA 14:20</text></svg>`,
+  erp:`<svg viewBox="0 0 300 150">${['SALES','STOCK','FINANCE','HR','FLEET','REPORTS'].map((m,i)=>`<rect class="st" x="${(i%3)*70}" y="${Math.floor(i/3)*64+6}" width="60" height="50" rx="8"/><text class="tx" x="${(i%3)*70+8}" y="${Math.floor(i/3)*64+35}">${m}</text>`).join('')}
+    <rect class="ac" x="222" y="6" width="74" height="114" rx="8"/><text class="tx" x="232" y="58" style="fill:var(--accent)">CUSTOM</text><text class="tx" x="232" y="72">MODULE</text>
+    <path class="ac dash" d="M200 31 H222 M200 95 H222"/></svg>`,
+  bi:`<svg viewBox="0 0 240 130"><path class="st" d="M10 120 H230"/>${[40,62,48,80,70,100].map((h,i)=>`<rect x="${22+i*34}" y="${120-h}" width="20" height="${h}" rx="3" class="${i===5?'af':'df'}"><animate attributeName="height" from="0" to="${h}" dur="1.2s" fill="freeze"/><animate attributeName="y" from="120" to="${120-h}" dur="1.2s" fill="freeze"/></rect>`).join('')}</svg>`,
+  auto:`<svg viewBox="0 0 260 130">${['CRON','SYNC','REPORT','ALERT'].map((t,r)=>`<text class="tx" x="0" y="${22+r*30}">${t}</text><path class="st" d="M60 ${18+r*30} H255"/>${[0,1,2,3,4].map(c=>`<circle cx="${74+c*40+r*8}" cy="${18+r*30}" r="5" class="${(c+r)%3===0?'af':'df'}"><animate attributeName="opacity" values="1;.25;1" dur="${1.4+r*.4}s" begin="${c*.2}s" repeatCount="indefinite"/></circle>`).join('')}`).join('')}</svg>`,
+  ui:`<svg viewBox="0 0 240 140"><rect class="st" x="0" y="0" width="240" height="130" rx="12"/><rect class="st" x="0" y="0" width="52" height="130" rx="12"/>
+    ${[18,34,50,66].map((y,i)=>`<rect x="12" y="${y}" width="28" height="5" rx="2.5" class="${i===0?'af':'df'}"/>`).join('')}
+    <rect class="st" x="64" y="14" width="76" height="46" rx="6"/><rect class="st" x="150" y="14" width="78" height="46" rx="6"/><path class="ac" d="M70 50 L88 36 L102 44 L132 24"/><rect class="st" x="64" y="70" width="164" height="46" rx="6"/></svg>`,
+  design:`<svg viewBox="0 0 240 140"><circle cx="120" cy="70" r="56" class="st"/><circle cx="120" cy="70" r="36" class="st"/><circle cx="120" cy="70" r="16" class="ac"><animate attributeName="r" values="12;24;12" dur="3s" repeatCount="indefinite"/></circle><path class="st" d="M40 70 H200 M120 0 V140"/></svg>`
+};
+
+/* ---------- Stacked case studies ---------- */
+const flags = PROJECTS.filter(p=>p.flag);
+$('#stack').innerHTML = flags.map((p,i)=>`
+  <article class="scard" style="--i:${i}" data-id="${p.id}">
+    <div class="sc-left">
+      <div class="sc-top"><span class="mono">${String(i+1).padStart(2,'0')} / ${String(flags.length).padStart(2,'0')}</span><div class="sc-tags">${p.cats.map(c=>`<span class="tag">${c}</span>`).join('')}</div></div>
+      <h3 class="sc-title">${p.title}</h3>
+      <p class="sc-sum">${p.sum}</p>
+      <ul class="sc-list">${p.hi.slice(0,3).map(h=>`<li>${h}</li>`).join('')}</ul>
+      <div class="sc-foot">
+        <div class="sc-stack">${p.stack.slice(0,5).map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        <button class="sc-open" data-open="${p.id}" data-cursor="link">Full case study <span>→</span></button>
+      </div>
+    </div>
+    <div class="sc-right">
+      <span class="big-num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+      <div class="sc-viz"><div class="viz">${VIZ[p.viz]}</div></div>
+      <div class="sc-metrics">${p.metrics.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+    </div>
+  </article>`).join('');
+
+/* ---------- More work rows ---------- */
+const rest = PROJECTS.filter(p=>!p.flag);
+$('#rows').innerHTML = rest.map((p,i)=>`
+  <div class="row" tabindex="0" role="button" data-open="${p.id}" data-cursor="view" aria-label="Open ${p.title}">
+    <span class="mono r-num">${String(i+flags.length+1).padStart(2,'0')}</span>
+    <span class="r-title">${p.title}</span>
+    <span class="mono r-cat">${p.cats.join(' · ')}</span>
+    <span class="r-metric">${p.metric}<small>${p.ml}</small></span>
+    <span class="r-go" aria-hidden="true">→</span>
+  </div>`).join('');
+
+/* ---------- Drawer ---------- */
+const drawer = $('#drawer'), dPanel = $('#dPanel');
+let lastFocus = null;
+function openProject(id){
+  const p = PROJECTS.find(x=>x.id===id); if(!p) return;
+  lastFocus = document.activeElement;
+  dPanel.innerHTML = `
+    <button class="d-close" data-close aria-label="Close">✕</button>
+    <div class="d-tags" style="padding-top:14px">${p.cats.map(c=>`<span class="tag">${c}</span>`).join('')}</div>
+    <h2 id="dTitle">${p.title}</h2>
+    <p class="lead">${p.sum}</p>
+    <div class="d-metrics">${p.metrics.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+    <h4 class="mono">What I engineered</h4>
+    <ul>${p.hi.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h4 class="mono">Stack</h4>
+    <div class="d-tags">${p.stack.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+    ${p.note?`<div class="note">✎ ${p.note}</div>`:''}`;
+  drawer.classList.add('open');
+  document.body.style.overflow = 'hidden'; lenis && lenis.stop();
+  setTimeout(()=>$('.d-close', dPanel).focus(), 60);
+}
+function closeProject(){
+  drawer.classList.remove('open');
+  document.body.style.overflow = ''; lenis && lenis.start();
+  lastFocus && lastFocus.focus();
+}
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-open]'); if(o){ openProject(o.dataset.open); return; }
+  if(e.target.closest('[data-close]')) closeProject();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && drawer.classList.contains('open')) closeProject();
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('row')){ e.preventDefault(); openProject(e.target.dataset.open); }
+});
+
+/* ---------- Role fit tiles ---------- */
+$('#fitGrid').innerHTML = FIT.map(([t,d,p],i)=>`
+  <div class="ft" data-reveal style="--d:${(i%4)*70}ms"><span class="mono"><span>${String(i+1).padStart(2,'0')}</span><span>SWE</span></span><h3>${t}</h3><p>${d}</p><span class="proof">${p}</span></div>`).join('');
+$$('.ft').forEach(t=>t.addEventListener('pointerenter', e=>{
+  const r = t.getBoundingClientRect();
+  t.style.setProperty('--x', ((e.clientX-r.left)/r.width*100)+'%');
+  t.style.setProperty('--y', ((e.clientY-r.top)/r.height*100)+'%');
+}));
+
+/* ---------- Skill matrix ---------- */
+(function buildMatrix(){
+  const mx = $('#mx'), cols = PROJECTS;
+  mx.style.gridTemplateColumns = `190px repeat(${cols.length}, minmax(54px,1fr)) 70px`;
+  let h = `<div class="hd sk">Skill ↓ / Project →</div>` + cols.map((p,c)=>`<div class="hd" data-c="${c}">${p.code}</div>`).join('') + `<div class="hd">Used</div>`;
+  SKILL_ROWS.forEach((s,r)=>{
+    const used = cols.map(p=>p.stack.includes(s));
+    h += `<div class="sk" data-r="${r}">${s}</div>` + used.map((u,c)=>`<div data-r="${r}" data-c="${c}">${u?'<i class="d"></i>':'<i class="e"></i>'}</div>`).join('') + `<div class="ct" data-r="${r}">${used.filter(Boolean).length}</div>`;
+  });
+  mx.innerHTML = h;
+  const cap = $('#mxCap');
+  const setCap = (b, s) => cap.innerHTML = `<div><span class="mono" style="color:var(--dim)">Tracing</span><br><b>${b}</b></div><span class="mono">${s}</span>`;
+  setCap('Python', `used in ${PROJECTS.filter(p=>p.stack.includes('Python')).length} of ${PROJECTS.length} projects`);
+  let last = '';
+  mx.addEventListener('pointerover', e=>{
+    const cell = e.target.closest('.mx > div'); if(!cell) return;
+    const r = cell.dataset.r, c = cell.dataset.c, key = r+'|'+c; if(key===last) return; last = key;
+    $$('.hl', mx).forEach(x=>x.classList.remove('hl'));
+    if(r!==undefined) $$(`[data-r="${r}"]`, mx).forEach(x=>x.classList.add('hl'));
+    if(c!==undefined) $$(`[data-c="${c}"]`, mx).forEach(x=>x.classList.add('hl'));
+    if(r!==undefined && c!==undefined){ const p=cols[c], s=SKILL_ROWS[r]; setCap(`${s} × ${p.title}`, p.stack.includes(s)?'✓ used in this project':'not used here'); }
+    else if(r!==undefined){ const s=SKILL_ROWS[r]; const ps=cols.filter(p=>p.stack.includes(s)); setCap(s, `used in ${ps.length}: ${ps.map(p=>p.code).join(' · ')}`); }
+    else if(c!==undefined){ const p=cols[c]; setCap(p.title, `${p.stack.length} skills · ${p.cats.join(' · ')}`); }
+  });
+  mx.addEventListener('pointerleave', ()=>{ $$('.hl', mx).forEach(x=>x.classList.remove('hl')); last=''; });
+  $('#mxAlso').innerHTML = `<span class="mono" style="color:var(--dim);margin-right:6px">Also</span>` + SKILL_ALSO.map(s=>`<span class="tag">${s}</span>`).join('');
+})();
+
+/* ---------- Architecture diagram ---------- */
+(function buildArch(){
+  const N = (id,x,y,w,h,label,sub,info,chips)=>({id,x,y,w,h,label,sub,info,chips});
+  const nodes = [
+    N('web',20,110,170,66,'Web & mobile clients','Browsers · apps','Every user starts here: HR teams, managers, employees and candidates on web or mobile.',['HTML/CSS','JavaScript','OWL JS']),
+    N('kyc',20,250,170,66,'Candidates & documents','Uploads · KYC','ID documents, photos and voice samples sent in during onboarding.',['Uploads','Images','Audio']),
+    N('ops',20,390,170,66,'HR · Finance · Ops','Back office','The teams who run payroll, approvals, shipments and reports every day.',['Workflows','Roles']),
+    N('api',250,190,190,190,'REST API layer','Django · Flask','A single REST layer handling auth, input validation and error handling on every endpoint. All clients talk to the system through it.',['Django','Flask','REST APIs']),
+    N('onb',500,46,220,56,'Onboarding / exits','~500 / month','Stage-by-stage onboarding and offboarding pipelines with automated checks between stages.',['Python','Workflows']),
+    N('pay',500,122,220,56,'Payroll engine','10–12k / cycle','Batch payroll pipeline; a rules engine blocks the run if any discrepancy is found.',['Python','SQL','Pipelines']),
+    N('ocr',500,198,220,56,'OCR + KYC service','Docs → data','OCR extracts text and fields from scans; KYC checks match them against employee records.',['OCR','PyTorch']),
+    N('rec',500,274,220,56,'Image & voice AI','Recognition','Image and voice recognition models that check identity during onboarding.',['TensorFlow','PyTorch']),
+    N('llm',500,350,220,56,'AI interview','LLM + RAG','The LLM writes questions and scores answers, grounded in the job description and rubrics through RAG.',['LLMs','RAG','Prompting']),
+    N('log',500,426,220,56,'Logistics & shipping','Routing · tracking','Shipment workflows, multi-modal routing and AI delivery-time predictions.',['ORM','scikit-learn']),
+    N('val',780,170,170,230,'Validation layer','Rules · audit','The part I care most about. Every AI output, payroll run and shipment passes these checks before it touches real data or real money.',['Rules engine','Audit trail']),
+    N('pg',1010,80,170,62,'PostgreSQL','Relational','The relational core for employees, payroll, shipments and the ERP models.',['PostgreSQL','ORM','SQL']),
+    N('mg',1010,180,170,62,'MongoDB','Documents','Flexible storage for documents, OCR output and AI metadata.',['MongoDB']),
+    N('erp',1010,280,170,62,'ERP modules','Business core','Sales, inventory, finance and HR modules, fed by the services through validated integrations.',['Python','ORM']),
+    N('bi',1010,380,170,62,'BI dashboards','Power BI','Live dashboards fed by REST data pipelines, with reporting latency cut by 50%.',['Power BI','Pipelines'])
+  ];
+  const by = Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const svcs = ['onb','pay','ocr','rec','llm','log'], dbs = ['pg','mg','erp','bi'];
+  const edges = [['web','api'],['kyc','api'],['ops','api'], ...svcs.map(s=>['api',s]), ...svcs.map(s=>[s,'val']), ...dbs.map(d=>['val',d])];
+  const path = (a,b) => { const A=by[a],B=by[b]; const x1=A.x+A.w, y1=A.y+A.h/2, x2=B.x, y2=B.y+B.h/2, mx=(x1+x2)/2; return `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`; };
+  let s = `<svg viewBox="0 0 1200 520" role="img" aria-label="System architecture diagram">`;
+  s += [['Clients',20],['Interface',250],['Services',500],['Guardrails',780],['Data & outputs',1010]].map(([t,x])=>`<text class="col" x="${x}" y="24">${t}</text>`).join('');
+  edges.forEach(([a,b],i)=>{ s += `<path id="e${i}" class="edge" data-a="${a}" data-b="${b}" d="${path(a,b)}"/>`; });
+  if(!reduce) edges.forEach((e,i)=>{ const d=(2.2+((i*37)%17)/10).toFixed(1), b=((i*53)%30/10).toFixed(1); s += `<circle r="3.5" class="pk"><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite"><mpath href="#e${i}"/></animateMotion></circle>`; });
+  nodes.forEach(n=>{
+    const cy = n.y + n.h/2;
+    s += `<g class="node" data-id="${n.id}" tabindex="0"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="12"/>
+      <text x="${n.x+16}" y="${cy-3}">${n.label}</text><text class="ns" x="${n.x+16}" y="${cy+15}">${n.sub}</text></g>`;
+  });
+  s += `</svg>`;
+  const box = $('#archBox'); box.innerHTML = s;
+  const info = $('#archInfo');
+  function focus(id){
+    const n = by[id];
+    info.innerHTML = `<span class="mono">Component</span><h3>${n.label}</h3><p>${n.info}</p><div class="chips">${n.chips.map(c=>`<span class="tag">${c}</span>`).join('')}</div>`;
+    box.classList.add('focus');
+    $$('.node', box).forEach(g=>g.classList.toggle('hot', g.dataset.id===id));
+    $$('.edge', box).forEach(p=>p.classList.toggle('hot', p.dataset.a===id || p.dataset.b===id));
+  }
+  focus('val');
+  box.addEventListener('pointerover', e=>{ const g=e.target.closest('.node'); if(g) focus(g.dataset.id); });
+  box.addEventListener('focusin', e=>{ const g=e.target.closest('.node'); if(g) focus(g.dataset.id); });
+  box.addEventListener('click', e=>{ const g=e.target.closest('.node'); if(g) focus(g.dataset.id); });
+})();
+
+/* ---------- Terminal ---------- */
+(function terminal(){
+  const out = $('#termOut'), input = $('#termIn'), body = $('#termBody');
+  const hist = []; let hi = 0;
+  const esc = s => s.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const print = (html, cls='') => { const d=document.createElement('div'); d.className='o '+cls; d.innerHTML=html; out.appendChild(d); body.scrollTop = body.scrollHeight; };
+  const CMDS = {
+    help:()=>`<span class="c">Available commands</span>
+  whoami        who I am
+  projects      list everything I've built
+  open &lt;code&gt;   open a project (e.g. open hrms)
+  skills        my stack
+  experience    where I've worked
+  contact       how to reach me
+  resume        download my résumé
+  sudo hire yuvraj
+  clear         clear the screen`,
+    whoami:()=>`<span class="c">Yuvraj Awade</span> — Software Engineer (Python · Backend · AI)
+Currently Python–AI Developer @ Flashcorp Online.
+I build production systems: HRMS, payroll, OCR, AI interviews, logistics.`,
+    projects:()=>PROJECTS.map(p=>`  <span class="p">${p.code.padEnd(6)}</span>${esc(p.title)}`).join('\n') + `\n<span class="m">→ type "open hrms" (or any code)</span>`,
+    ls:()=>CMDS.projects(),
+    skills:()=>`<span class="c">backend</span>   Python · Django · Flask · REST APIs · System Design
+<span class="c">data</span>      PostgreSQL · MongoDB · MySQL · SQL · ORM · Pipelines
+<span class="c">ai/ml</span>     PyTorch · TensorFlow · scikit-learn · OCR · LLMs · RAG
+<span class="c">frontend</span>  JavaScript · TypeScript · OWL JS · HTML/CSS
+<span class="c">tools</span>     Git · Linux · Power BI · Tableau · VS Code`,
+    experience:()=>`<span class="p">2026 →</span>  Python–AI Developer      Flashcorp Online
+<span class="p">2025-26</span> Trainee Software Dev.  Nioses Tech
+<span class="p">2025</span>    Technical Intern       Nioses Tech
+<span class="p">2023-25</span> MCA                    SIES College of Management Studies`,
+    contact:()=>`email     <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>` + (CONFIG.linkedin?`\nlinkedin  <a href="${CONFIG.linkedin}" target="_blank" rel="noopener">${CONFIG.linkedin}</a>`:'') + (CONFIG.github?`\ngithub    <a href="${CONFIG.github}" target="_blank" rel="noopener">${CONFIG.github}</a>`:''),
+    resume:()=>`<a href="${CONFIG.resume}" download>↓ Yuvraj-Awade-Resume.pdf</a>`,
+    sudo:(a)=> a.join(' ').startsWith('hire') ? `[sudo] password for recruiter: ********
+<span class="p">✓ access granted.</span> Great choice.
+Next step → <a href="mailto:${CONFIG.email}?subject=Software%20Engineer%20role">send Yuvraj an email</a>` : `sudo: ${esc(a.join(' '))}: command not found`,
+    open:(a)=>{ const k=(a[0]||'').toLowerCase(); const p=PROJECTS.find(x=>x.code.toLowerCase()===k||x.id===k); if(!p) return `open: no project "${esc(k)}". Try "projects".`; setTimeout(()=>openProject(p.id),250); return `opening <span class="p">${esc(p.title)}</span>…`; },
+    clear:()=>{ out.innerHTML=''; return null; }
+  };
+  function run(raw){
+    const line = raw.trim(); if(!line) return;
+    hist.push(line); hi = hist.length;
+    print(`<span class="p">➜ ~</span> <span class="c">${esc(line)}</span>`);
+    const [cmd, ...args] = line.split(/\s+/);
+    const fn = CMDS[cmd.toLowerCase()];
+    const res = fn ? fn(args) : `command not found: ${esc(cmd)} — type <span class="c">help</span>`;
+    if(res) print(res, fn ? '' : 'm');
+  }
+  print(`<span class="m">Last login: ${new Date().toDateString()} on ttys001</span>\nWelcome. Type <span class="c">help</span> to get started.`);
+  input.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ run(input.value); input.value=''; }
+    else if(e.key==='ArrowUp'){ hi=Math.max(0,hi-1); input.value=hist[hi]||''; e.preventDefault(); }
+    else if(e.key==='ArrowDown'){ hi=Math.min(hist.length,hi+1); input.value=hist[hi]||''; e.preventDefault(); }
+    else if(e.key==='Tab'){ e.preventDefault(); const m=Object.keys(CMDS).find(k=>k.startsWith(input.value)); if(m) input.value=m; }
+  });
+  body.addEventListener('click', ()=>input.focus({preventScroll:true}));
+  $('#termChips').innerHTML = ['whoami','projects','open intv','skills','experience','sudo hire yuvraj'].map(c=>`<button data-cmd="${c}" data-cursor="link">${c}</button>`).join('');
+  $('#termChips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) run(b.dataset.cmd); });
+})();
+
+/* ---------- Contact ---------- */
+$('#mail').textContent = CONFIG.email; $('#mail').href = 'mailto:'+CONFIG.email;
+$('#resumeBtn').href = CONFIG.resume;
+if(CONFIG.linkedin){ $('#liBtn').href=CONFIG.linkedin; $('#liBtn').hidden=false; $('#heroLi').href=CONFIG.linkedin; } else $('#heroLi').hidden=true;
+if(CONFIG.github){ $('#ghBtn').href=CONFIG.github; $('#ghBtn').hidden=false; $('#heroGh').href=CONFIG.github; } else $('#heroGh').hidden=true;
+$('#heroCv').href = CONFIG.resume;
+
+/* ---------- Fit the hero name to the available width (works with any font) ---------- */
+function fitHero(){
+  const t = $('#heroTitle'), lines = $$('.ln', t);
+  t.style.fontSize = '20px';                       // measure small so nothing overflows while measuring
+  const w = Math.max(...lines.map(l => l.offsetWidth));
+  const avail = t.parentElement.clientWidth * (isMobile() ? .97 : .9);
+  t.style.fontSize = Math.min(isMobile() ? 220 : 260, 20 * avail / w).toFixed(1) + 'px';
+}
+$('#year').textContent = new Date().getFullYear();
+$('#copyBtn').addEventListener('click', async ()=>{
+  const t = $('#toast');
+  try{ await navigator.clipboard.writeText(CONFIG.email); t.textContent='Email copied ✓'; }catch{ t.textContent=CONFIG.email; }
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2000);
+});
+
+/* ---------- Hero letters + typing ---------- */
+let ci = 0;
+$$('#heroTitle .ln').forEach(l=>{ l.innerHTML = [...l.textContent].map(c=>`<span class="ch" style="--i:${ci++}">${c}</span>`).join(''); });
+fitHero();
+addEventListener('resize', fitHero);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+(function typing(){
+  const words = ['HR platforms for 25,000 people.','payroll engines that can’t be wrong.','OCR pipelines that read documents.','AI interviewers with LLMs + RAG.','logistics systems that cross borders.','REST APIs that keep up as you grow.'];
+  const el = $('#typed'); if(reduce){ el.textContent = words[0]; return; }
+  let w=0, i=0, del=false;
+  (function step(){
+    const word = words[w];
+    el.textContent = word.slice(0, i);
+    if(!del && i < word.length){ i++; setTimeout(step, 45); }
+    else if(!del){ del = true; setTimeout(step, 1600); }
+    else if(i > 0){ i--; setTimeout(step, 22); }
+    else { del = false; w = (w+1)%words.length; setTimeout(step, 250); }
+  })();
+})();
+
+/* ---------- Manifesto words ---------- */
+const scrub = $('#scrub');
+scrub.innerHTML = scrub.textContent.split(/\s+/).map(w=>{ const k = /^\*.*\*[.,:]?$/.test(w); const clean = w.replace(/\*/g,''); return `<span class="w${k?' k':''}">${clean}</span>`; }).join(' ');
+const words = $$('.w', scrub);
+
+/* ---------- Velocity marquee ---------- */
+const vmq = $('#vmq');
+const mqWords = ['Software engineer','Python','Backend','AI systems','System design','REST APIs'];
+vmq.innerHTML = [...mqWords, ...mqWords, ...mqWords].map(t=>`<span>${t}</span>`).join('');
+
+/* =====================================================================
+   BOOT — goal gradient
+   ===================================================================== */
+function boot(){
+  return new Promise(res=>{
+    const el = $('#boot'), log = $('#bootLog'), pct = $('#bootPct'), bar = $('#bootBar');
+    const done = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); res(); };
+    if(reduce){ el.remove(); done(); return; }
+    const lines = ['mounting python runtime','loading models · ocr · vision · voice · llm','connecting postgresql + mongodb','starting rest api on :8000','validating 25,000 employee records','compiling interface'];
+    const total = 1900, t0 = performance.now(); let shown = 0;
+    (function tick(now){
+      const p = clamp((now-t0)/total, 0, 1), e = 1 - Math.pow(1-p, 2);
+      pct.textContent = String(Math.round(e*100)).padStart(3,'0');
+      bar.style.transform = `scaleX(${e})`;
+      const want = Math.min(lines.length, Math.floor(e*lines.length + .3));
+      while(shown < want){ const d=document.createElement('div'); d.innerHTML=`<b>[ ok ]</b> ${lines[shown]}`; log.appendChild(d); shown++; }
+      if(p < 1) requestAnimationFrame(tick);
+      else setTimeout(()=>{ el.classList.add('out'); done(); setTimeout(()=>el.remove(), 1200); }, 280);
+    })(t0);
+  });
+}
+
+/* =====================================================================
+   WEBGL PARTICLE ENGINE — morphs sphere → helix → "HELLO"
+   ===================================================================== */
+const P = { mouse:[0,0], tmouse:[0,0], shape:'sphere', visible:true, scatter:false };
+function initParticles(){
+  const canvas = $('#gl');
+  const gl = canvas.getContext('webgl', {alpha:true, antialias:false, premultipliedAlpha:false});
+  if(!gl) return;
+  const N = innerWidth < 760 ? 3600 : 8000;
+  const rnd = new Float32Array(N), spd = new Float32Array(N);
+  for(let i=0;i<N;i++){ rnd[i]=Math.random(); spd[i]=.035 + Math.random()*.045; }
+
+  const sphere = (()=>{ const a=new Float32Array(N*3); for(let i=0;i<N;i++){ const y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*2.39996323, R=1.15*(i%9===0? 1.08+Math.random()*.3 : 1); a[i*3]=Math.cos(th)*r*R; a[i*3+1]=y*R; a[i*3+2]=Math.sin(th)*r*R; } return a; })();
+  const helix = (()=>{ const a=new Float32Array(N*3), L=4.6, turns=4.5, rad=.6;
+    for(let i=0;i<N;i++){ const t=Math.random(), s=i%3; let x,y,z;
+      if(s<2){ const ang=t*Math.PI*2*turns + s*Math.PI; x=(t-.5)*L; y=Math.cos(ang)*rad; z=Math.sin(ang)*rad; const j=.05; x+=(Math.random()-.5)*j; y+=(Math.random()-.5)*j; z+=(Math.random()-.5)*j; }
+      else { const k=Math.floor(t*54)/54, ang=k*Math.PI*2*turns, u=Math.random()*2-1; x=(k-.5)*L; y=Math.cos(ang)*rad*u; z=Math.sin(ang)*rad*u; }
+      a[i*3]=x; a[i*3+1]=y; a[i*3+2]=z; } return a; })();
+  let textPts = null;
+  function buildText(){
+    const aspect = innerWidth/innerHeight, half = Math.min(2.05, 1.15*aspect);
+    const W=1000, H=280, c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d'); const str='HELLO';
+    let fs=230; x.font=`800 ${fs}px Syne, "Arial Black", Arial, sans-serif`;
+    const mw=x.measureText(str).width; fs=Math.min(230, fs*(W*.95)/mw); x.font=`800 ${fs}px Syne, "Arial Black", Arial, sans-serif`;
+    x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(str, W/2, H/2);
+    const d=x.getImageData(0,0,W,H).data, pts=[];
+    for(let y=0;y<H;y+=2) for(let xx=0;xx<W;xx+=2) if(d[(y*W+xx)*4+3]>140) pts.push(xx,y);
+    if(!pts.length){ textPts = sphere; return; }
+    const tw=x.measureText(str).width, s=(2*half)/tw, a=new Float32Array(N*3), n=pts.length/2;
+    for(let i=0;i<N;i++){ const k=(Math.random()*n)|0; a[i*3]=(pts[k*2]-W/2)*s+(Math.random()-.5)*s*2; a[i*3+1]=-(pts[k*2+1]-H/2)*s; a[i*3+2]=(Math.random()-.5)*.12; }
+    textPts = a;
+  }
+  buildText();
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(buildText);
+
+  const cur = new Float32Array(N*3);
+  for(let i=0;i<N*3;i++) cur[i] = (Math.random()-.5)*9;
+
+  const vs = `attribute vec3 aPos; attribute float aR;
+    uniform vec2 uOff; uniform float uScale; uniform vec2 uRot; uniform vec2 uMouse; uniform float uAspect; uniform float uTime; uniform float uSize;
+    varying float vHot; varying float vR; varying float vA;
+    void main(){
+      vec3 p = aPos * uScale;
+      p += .014 * vec3(sin(uTime*.9 + aR*40.), cos(uTime*1.1 + aR*25.), sin(uTime*.7 + aR*60.));
+      float cy = cos(uRot.y), sy = sin(uRot.y);
+      p = vec3(cy*p.x + sy*p.z, p.y, -sy*p.x + cy*p.z);
+      float cx = cos(uRot.x), sx = sin(uRot.x);
+      p = vec3(p.x, cx*p.y - sx*p.z, sx*p.y + cx*p.z);
+      float z = p.z + 3.2;
+      vec2 ndc = p.xy / z * 2.2;
+      ndc.x /= uAspect;
+      ndc += uOff;
+      vec2 d = ndc - uMouse; d.x *= uAspect;
+      float dist = length(d);
+      float f = smoothstep(.3, 0., dist);
+      vec2 dir = dist > .0001 ? d / dist : vec2(0.);
+      dir.x /= uAspect;
+      ndc += dir * f * .09;
+      gl_Position = vec4(ndc, 0., 1.);
+      gl_PointSize = uSize * (2.6 / z) * (.55 + aR * .9);
+      vHot = f; vR = aR; vA = .45 + .55 * smoothstep(4.6, 2.3, z);
+    }`;
+  const fs = `precision mediump float;
+    varying float vHot; varying float vR; varying float vA; uniform float uAlpha;
+    void main(){
+      vec2 c = gl_PointCoord - .5; float d = length(c); if(d > .5) discard;
+      float a = smoothstep(.5, .05, d);
+      vec3 base = vec3(.94, .92, .88), acc = vec3(1., .353, .122);
+      vec3 col = mix(base, acc, clamp(vHot * 1.4 + step(.94, vR), 0., 1.));
+      gl_FragColor = vec4(col, a * uAlpha * vA);
+    }`;
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s;};
+  const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const posBuf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,posBuf); gl.bufferData(gl.ARRAY_BUFFER,cur,gl.DYNAMIC_DRAW);
+  const aPos=gl.getAttribLocation(pr,'aPos'); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
+  const rBuf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,rBuf); gl.bufferData(gl.ARRAY_BUFFER,rnd,gl.STATIC_DRAW);
+  const aR=gl.getAttribLocation(pr,'aR'); gl.enableVertexAttribArray(aR); gl.vertexAttribPointer(aR,1,gl.FLOAT,false,0,0);
+  const U = n => gl.getUniformLocation(pr,n);
+  const uOff=U('uOff'), uScale=U('uScale'), uRot=U('uRot'), uMouse=U('uMouse'), uAspect=U('uAspect'), uTime=U('uTime'), uSize=U('uSize'), uAlpha=U('uAlpha');
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.clearColor(0,0,0,0);
+
+  const dpr = Math.min(devicePixelRatio||1, 1.75);
+  let rt;
+  function resize(){ canvas.width=innerWidth*dpr|0; canvas.height=innerHeight*dpr|0; gl.viewport(0,0,canvas.width,canvas.height); clearTimeout(rt); rt=setTimeout(buildText,200); }
+  resize(); addEventListener('resize', resize);
+
+  const STATES = {
+    sphere:()=>({ pts:sphere, off:isMobile()?[0,.18]:[.44,.02], scale:isMobile()?.62:.95, alpha:1, sy:.16, sx:0 }),
+    helix:()=>({ pts:helix, off:[0,0], scale:isMobile()?.5:1, alpha:.55, sy:0, sx:.4 }),
+    text:()=>({ pts:textPts||sphere, off:[0, isMobile()?.36:.4], scale:1, alpha:1, sy:0, sx:0 })
+  };
+  const S = { off:[.44,0], scale:.95, alpha:0, ry:0, rx:0 };
+  let last = performance.now(); const t0 = last;
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    const raw = Math.min(.6, (now-last)/1000); last = now;
+    const dt = Math.min(.05, raw), f60 = raw*60;            // frame-rate independent easing
+    const ease = k => 1 - Math.pow(1-k, f60);
+    if(!P.visible || document.hidden) return;
+    const st = STATES[P.shape]();
+    const tgt = st.pts;
+    for(let i=0, j=0; i<N; i++, j+=3){ const k=ease(spd[i]); cur[j]+=(tgt[j]-cur[j])*k; cur[j+1]+=(tgt[j+1]-cur[j+1])*k; cur[j+2]+=(tgt[j+2]-cur[j+2])*k; }
+    const e5 = ease(.05);
+    S.off[0]=lerp(S.off[0],st.off[0],e5); S.off[1]=lerp(S.off[1],st.off[1],e5);
+    S.scale=lerp(S.scale,st.scale,e5); S.alpha=lerp(S.alpha, document.body.classList.contains('ready')?st.alpha:0, ease(.04));
+    if(!reduce){
+      if(st.sy) S.ry += st.sy*dt; else S.ry = lerp(S.ry, Math.round(S.ry/(Math.PI*2))*Math.PI*2, e5);
+      if(st.sx) S.rx += st.sx*dt; else S.rx = lerp(S.rx, Math.round(S.rx/(Math.PI*2))*Math.PI*2, e5);
+    }
+    P.mouse[0]=lerp(P.mouse[0],P.tmouse[0],ease(.08)); P.mouse[1]=lerp(P.mouse[1],P.tmouse[1],ease(.08));
+    const par = P.shape==='text' ? .08 : .3;
+    gl.bindBuffer(gl.ARRAY_BUFFER,posBuf); gl.bufferSubData(gl.ARRAY_BUFFER,0,cur);
+    gl.uniform2f(uOff,S.off[0],S.off[1]); gl.uniform1f(uScale,S.scale); gl.uniform1f(uAlpha,S.alpha);
+    gl.uniform2f(uRot, S.rx - P.mouse[1]*par*.6, S.ry + P.mouse[0]*par);
+    gl.uniform2f(uMouse, fine ? P.mouse[0] : 9, fine ? P.mouse[1] : 9);
+    gl.uniform1f(uAspect, innerWidth/innerHeight); gl.uniform1f(uTime,(now-t0)/1000); gl.uniform1f(uSize, (isMobile()?4.4:5.4)*dpr);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS,0,N);
+  }
+  requestAnimationFrame(frame);
+
+  // click in hero → burst outward, then reform
+  $('#hero').addEventListener('pointerdown', e=>{
+    if(e.target.closest('a,button')) return;
+    for(let i=0;i<N*3;i++) cur[i] *= 1.6 + Math.random()*1.2;
+  });
+
+  // which shape? → whichever shape-section covers the most of the screen
+  const ratios = new Map();
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>ratios.set(e.target, e.isIntersecting ? e.intersectionRect.height : 0));
+    let best=null, bv=0; ratios.forEach((v,k)=>{ if(v>bv){bv=v;best=k;} });
+    P.visible = bv > 0;
+    if(best) P.shape = best.dataset.shape;
+  }, {threshold:Array.from({length:21},(_,i)=>i/20)});
+  $$('[data-shape]').forEach(s=>io.observe(s));
+}
+
+/* =====================================================================
+   POINTER: cursor, magnetic, hero letter weight, row preview
+   ===================================================================== */
+const mouse = { x:innerWidth/2, y:innerHeight/2 };
+function initPointer(){
+  addEventListener('pointermove', e=>{
+    mouse.x=e.clientX; mouse.y=e.clientY;
+    P.tmouse[0] = e.clientX/innerWidth*2-1; P.tmouse[1] = -(e.clientY/innerHeight*2-1);
+  }, {passive:true});
+  if(!fine) return;
+  document.body.classList.add('has-cursor');
+  const cur = $('#cursor'), label = $('#cursorLabel'), prev = $('#preview');
+  let cx=mouse.x, cy=mouse.y, px=mouse.x, py=mouse.y, prevOn=false;
+
+  document.addEventListener('pointerover', e=>{
+    const t = e.target.closest('[data-cursor]');
+    cur.classList.remove('link','view','text');
+    if(t){ cur.classList.add(t.dataset.cursor); if(t.dataset.cursor==='view') label.textContent='Open'; }
+    const row = e.target.closest('.row');
+    if(row){ const p = PROJECTS.find(x=>x.id===row.dataset.open); prev.innerHTML = `<div class="viz">${VIZ[p.viz]}</div>`; prev.classList.add('show'); prevOn=true; }
+    else if(prevOn){ prev.classList.remove('show'); prevOn=false; }
+  });
+
+  const heroChars = $$('#heroTitle .ch');
+  (function loop(){
+    requestAnimationFrame(loop);
+    cx = lerp(cx, mouse.x, .22); cy = lerp(cy, mouse.y, .22);
+    cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    if(prevOn){ px = lerp(px, mouse.x, .1); py = lerp(py, mouse.y, .1); const rot = clamp((mouse.x-px)*.08, -12, 12);
+      prev.style.transform = `translate3d(${px+30}px,${py-115}px,0) rotate(${rot}deg)`; }
+    // hero: letters near the cursor get heavier and lift
+    if(document.body.classList.contains('ready') && scrollY < innerHeight){
+      heroChars.forEach(ch=>{
+        const r = ch.getBoundingClientRect(); const d = Math.hypot(mouse.x-(r.left+r.width/2), mouse.y-(r.top+r.height/2));
+        const f = clamp(1 - d/260, 0, 1);
+        ch.style.fontWeight = Math.round(700 + f*100);
+        ch.style.translate = `0 ${(-f*.07).toFixed(3)}em`;
+      });
+    }
+  })();
+
+  if(!reduce) $$('.magnetic').forEach(el=>{
+    el.addEventListener('pointermove', e=>{ const r=el.getBoundingClientRect(); el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`; });
+    el.addEventListener('pointerleave', ()=>{ el.style.transition='transform .6s var(--ease)'; el.style.transform=''; setTimeout(()=>el.style.transition='',600); });
+  });
+}
+
+function initScramble(){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=/<>_';
+  $$('.scramble').forEach(el=>{ const o=el.textContent; let raf;
+    el.addEventListener('mouseenter', ()=>{ if(reduce) return; let f=0; cancelAnimationFrame(raf);
+      (function s(){ el.textContent=[...o].map((c,i)=>i<f/2?o[i]:chars[Math.random()*chars.length|0]).join(''); if(f++<o.length*2) raf=requestAnimationFrame(s); else el.textContent=o; })(); }); });
+}
+
+/* =====================================================================
+   SCROLL
+   ===================================================================== */
+function initScroll(){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  $$('[data-reveal]').forEach(el=>io.observe(el));
+
+  const cio = new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    const el=e.target, to=+el.dataset.count, t0=performance.now();
+    if(reduce){ el.textContent=to.toLocaleString('en-IN'); return; }
+    (function t(now){ const p=clamp((now-t0)/1800,0,1), v=1-Math.pow(1-p,4); el.textContent=Math.round(to*v).toLocaleString('en-IN'); if(p<1) requestAnimationFrame(t); })(t0);
+  }), {threshold:.6});
+  $$('[data-count]').forEach(el=>cio.observe(el));
+
+  const nav=$('#nav'), prog=$('#progress'), man=$('#about'), cards=$$('.scard'), tl=$('#tl'), tlFill=$('#tlFill'), tlItems=$$('.tl-item', tl);
+  let lastY=scrollY, vel=0, mqX=0;
+
+  function onScroll(){
+    const y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
+    prog.style.transform=`scaleX(${max>0?y/max:0})`;
+    nav.classList.toggle('hidden', y>lastY && y>500 && !drawer.classList.contains('open'));
+    vel += (y-lastY); lastY=y;
+
+    // manifesto word scrub
+    const mr=man.getBoundingClientRect();
+    const mp = reduce ? 1 : clamp((-mr.top + vh*.2)/(man.offsetHeight - vh*.6), 0, 1);
+    const lit = mp * (words.length+2);
+    words.forEach((w,i)=>w.classList.toggle('on', i < lit));
+
+    // stacking cards
+    if(!isMobile()) cards.forEach((c,i)=>{
+      const next=cards[i+1]; if(!next){ c.style.transform=''; c.style.setProperty('--p',0); return; }
+      const top=parseFloat(getComputedStyle(c).top), h=c.offsetHeight, nt=next.getBoundingClientRect().top;
+      const p=clamp(1-(nt-top)/h,0,1);
+      c.style.transform=`scale(${1-p*.07})`; c.style.setProperty('--p',p);
+    }); else cards.forEach(c=>{c.style.transform='';c.style.setProperty('--p',0);});
+
+    // timeline
+    const tr=tl.getBoundingClientRect(); const tp=clamp((vh*.55-tr.top)/tr.height,0,1);
+    tlFill.style.transform=`scaleY(${tp})`;
+    tlItems.forEach(it=>{ if(!it.closest('#tl')) return; it.classList.toggle('lit', it.getBoundingClientRect().top < vh*.55); });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+
+  // velocity marquee loop
+  (function mq(){
+    requestAnimationFrame(mq);
+    vel *= .9;
+    if(reduce) return;
+    mqX -= .6 + Math.abs(vel)*.08;
+    const half = vmq.scrollWidth/3;
+    if(-mqX > half) mqX += half;
+    vmq.style.transform = `translateX(${mqX}px) skewX(${clamp(-vel*.15,-14,14)}deg)`;
+  })();
+
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{
+    const id=a.getAttribute('href'); const t = id==='#top' ? document.body : $(id); if(!t) return;
+    e.preventDefault();
+    if(lenis) lenis.scrollTo(t,{duration:1.4}); else t.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  }));
+}
+
+function initLenis(){
+  if(reduce || typeof Lenis==='undefined') return;
+  try{ lenis = new Lenis({duration:1.15, smoothWheel:true}); (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); }catch(e){ lenis=null; }
+}
+
+initParticles();
+initPointer();
+initScramble();
+initScroll();
+boot();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="initLenis()" defer></script>
+</body>
+</html>
