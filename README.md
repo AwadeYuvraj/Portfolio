@@ -51,43 +51,4 @@ yuvraj-portfolio/
 └── README.md
 ```
 
-## 🚀 Run locally
-
-No install needed. Open `index.html` in a browser, or serve the folder:
-
-```bash
-# Python
-python -m http.server 8000
-# then open http://localhost:8000
-```
-
-## 🌐 Deploy (free)
-
-**Netlify Drop**
-1. Go to https://app.netlify.com/drop and sign in.
-2. Drag the `yuvraj-portfolio` folder onto the page.
-3. Rename the site under *Site configuration → Change site name*.
-
-**GitHub Pages**
-1. Push this folder to a public repository.
-2. Go to *Settings → Pages → Deploy from a branch → `main` / root*.
-3. The site goes live at `https://awadeyuvraj.github.io/<repo-name>/`.
-
-## ✏️ Customize
-
-Everything editable is at the top of the `<script>` in `index.html`:
-
-- `CONFIG`: email, LinkedIn, GitHub and résumé path
-- `PROJECTS`: case studies (`flag: true` puts a project in the stacked cards)
-- `SKILL_ROWS` / `SKILL_ALSO`: the skill matrix
-- `FIT`: the software-engineering role-fit tiles
-
-## 📬 Contact
-
-- **Email:** awadeyuvraj27@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/yuvraj-awade/
-- **GitHub:** https://github.com/AwadeYuvraj
-
----
-
 © 2026 Yuvraj Awade. Designed and built by hand.
